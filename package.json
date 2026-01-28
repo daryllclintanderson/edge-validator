@@ -1,0 +1,61 @@
+{
+  "name": "edge-validator",
+  "version": "1.0.0",
+  "description": "Validate macOS/iOS app compatibility from Windows/Linux - no Mac required. 9,000+ API database.",
+  "main": "src/analyzer.js",
+  "bin": {
+    "edge-validator": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node src/cli.js test-repos/razor-blade",
+    "test:iina": "node src/cli.js test-repos/iina",
+    "build": "pkg . --targets node18-win-x64,node18-macos-x64,node18-linux-x64 --out-path dist",
+    "build:win": "pkg . --targets node18-win-x64 --output dist/edge-validator.exe",
+    "validate": "node src/cli.js"
+  },
+  "pkg": {
+    "assets": [
+      "data/**/*"
+    ],
+    "scripts": [
+      "src/**/*.js"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ],
+    "outputPath": "dist"
+  },
+  "keywords": [
+    "macos",
+    "ios",
+    "swift",
+    "xcode",
+    "validator",
+    "linter",
+    "compatibility",
+    "availability",
+    "api",
+    "version",
+    "cross-platform"
+  ],
+  "author": "Clint Anderson <clint@edgesoftware.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daryllclintanderson/edge-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/daryllclintanderson/edge-validator/issues"
+  },
+  "homepage": "https://andersonsys.gumroad.com",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}

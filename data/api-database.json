@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "last_updated": "2026-01-25",
+    "description": "EdgeValidator API Contract Database",
+    "source": "Manual compilation from Apple documentation"
+  },
+  
+  "modules": {
+    "macos_only": [
+      "Cocoa", "AppKit", "SystemConfiguration", "CoreServices",
+      "IOKit", "DiskArbitration", "CoreWLAN", "NetFS", 
+      "OpenDirectory", "ServiceManagement", "CoreMediaIO",
+      "ScreenCaptureKit", "Virtualization", "Hypervisor",
+      "vmnet", "GameController", "DriverKit", "HIDDriverKit",
+      "NetworkExtension", "SystemExtensions", "EndpointSecurity"
+    ],
+    "ios_only": [
+      "UIKit", "ARKit", "HealthKit", "HomeKit", "WatchKit",
+      "WatchConnectivity", "CarPlay", "CoreNFC", "WidgetKit"
+    ],
+    "cross_platform": [
+      "Foundation", "CoreFoundation", "Darwin", "Swift",
+      "SwiftUI", "Combine", "CoreData", "CloudKit",
+      "CoreGraphics", "CoreImage", "CoreML", "Vision",
+      "AVFoundation", "Metal", "MetalKit", "SpriteKit",
+      "SceneKit", "GameplayKit", "CryptoKit", "Network",
+      "Security", "LocalAuthentication", "StoreKit",
+      "UserNotifications", "CoreLocation", "MapKit",
+      "Contacts", "EventKit", "Photos", "PhotosUI"
+    ]
+  },
+
+  "symbols": {
+    "Foundation": {
+      "NSHomeDirectoryForUser": { "introduced": "10.0", "macos_only": true },
+      "ProcessInfo.processInfo.userName": { "introduced": "10.0", "macos_only": true },
+      "NSUserName": { "introduced": "10.0", "deprecated": null },
+      "NSFullUserName": { "introduced": "10.0", "deprecated": null },
+      "NSHomeDirectory": { "introduced": "10.0", "deprecated": null },
+      "URL(filePath:": { "introduced": "13.0", "deprecated": null, "fallback": "URL(fileURLWithPath:)" },
+      "URL(filePath:directoryHint:": { "introduced": "13.0", "deprecated": null },
+      ".path(percentEncoded:": { "introduced": "13.0", "deprecated": null, "fallback": ".path" },
+      ".resolvingSymlinksInPath()": { "introduced": "10.0", "deprecated": null },
+      "AttributedString(": { "introduced": "12.0", "deprecated": null },
+      "AttributedString.init": { "introduced": "12.0", "deprecated": null },
+      "Date.now": { "introduced": "12.0", "deprecated": null, "fallback": "Date()" },
+      "Duration": { "introduced": "13.0", "deprecated": null },
+      "URL.FormatStyle": { "introduced": "12.0", "deprecated": null },
+      "Date.FormatStyle": { "introduced": "12.0", "deprecated": null },
+      "JSONDecoder.KeyDecodingStrategy.convertFromSnakeCase": { "introduced": "10.15", "deprecated": null },
+      "FileManager.default.urls(for:in:)": { "introduced": "10.0", "deprecated": null },
+      "Locale.current.language": { "introduced": "13.0", "deprecated": null, "fallback": "Locale.current.languageCode" },
+      "Locale.current.region": { "introduced": "13.0", "deprecated": null, "fallback": "Locale.current.regionCode" },
+      "TimeZone.current.identifier": { "introduced": "10.0", "deprecated": null },
+      "ProcessInfo.processInfo.operatingSystemVersion": { "introduced": "10.10", "deprecated": null }
+    },
+
+    "Swift": {
+      "Task {": { "introduced": "12.0", "deprecated": null },
+      "Task.init": { "introduced": "12.0", "deprecated": null },
+      "Task.detached": { "introduced": "12.0", "deprecated": null },
+      "Task.sleep": { "introduced": "12.0", "deprecated": null },
+      "async let": { "introduced": "12.0", "deprecated": null },
+      "await ": { "introduced": "12.0", "deprecated": null },
+      "@MainActor": { "introduced": "12.0", "deprecated": null },
+      "@globalActor": { "introduced": "12.0", "deprecated": null },
+      "AsyncSequence": { "introduced": "12.0", "deprecated": null },
+      "AsyncStream": { "introduced": "12.0", "deprecated": null },
+      "AsyncThrowingStream": { "introduced": "12.0", "deprecated": null },
+      "Sendable": { "introduced": "12.0", "deprecated": null },
+      "@Sendable": { "introduced": "12.0", "deprecated": null },
+      "actor ": { "introduced": "12.0", "deprecated": null },
+      "distributed actor": { "introduced": "13.0", "deprecated": null },
+      "Regex(": { "introduced": "13.0", "deprecated": null, "fallback": "NSRegularExpression" },
+      "Regex {": { "introduced": "13.0", "deprecated": null },
+      "RegexBuilder": { "introduced": "13.0", "deprecated": null },
+      ".wholeMatch": { "introduced": "13.0", "deprecated": null },
+      ".firstMatch(of:": { "introduced": "13.0", "deprecated": null },
+      ".matches(of:": { "introduced": "13.0", "deprecated": null },
+      ".replacing(": { "introduced": "13.0", "deprecated": null },
+      ".trimmingPrefix(": { "introduced": "13.0", "deprecated": null },
+      "any ": { "introduced": "12.0", "deprecated": null },
+      "some ": { "introduced": "12.0", "deprecated": null },
+      "#if hasFeature": { "introduced": "13.0", "deprecated": null },
+      "@backDeployed": { "introduced": "13.0", "deprecated": null },
+      "consume ": { "introduced": "14.0", "deprecated": null },
+      "discard ": { "introduced": "14.0", "deprecated": null },
+      "borrowing ": { "introduced": "14.0", "deprecated": null },
+      "~Copyable": { "introduced": "14.0", "deprecated": null }
+    },
+
+    "SwiftUI": {
+      "WindowGroup": { "introduced": "11.0", "deprecated": null },
+      "DocumentGroup": { "introduced": "11.0", "deprecated": null },
+      "Settings": { "introduced": "11.0", "macos_only": true },
+      "Scene": { "introduced": "11.0", "deprecated": null },
+      "@main": { "introduced": "11.0", "deprecated": null },
+      "@StateObject": { "introduced": "11.0", "deprecated": null },
+      "@AppStorage": { "introduced": "11.0", "deprecated": null },
+      "@SceneStorage": { "introduced": "11.0", "deprecated": null },
+      "LazyVStack": { "introduced": "11.0", "deprecated": null },
+      "LazyHStack": { "introduced": "11.0", "deprecated": null },
+      "LazyVGrid": { "introduced": "11.0", "deprecated": null },
+      "LazyHGrid": { "introduced": "11.0", "deprecated": null },
+      "ScrollViewReader": { "introduced": "11.0", "deprecated": null },
+      ".matchedGeometryEffect": { "introduced": "11.0", "deprecated": null },
+      ".onChange(of:": { "introduced": "11.0", "deprecated": null },
+      "Label(": { "introduced": "11.0", "deprecated": null },
+      "Link(": { "introduced": "11.0", "deprecated": null },
+      "ProgressView": { "introduced": "11.0", "deprecated": null },
+      "TextEditor": { "introduced": "11.0", "deprecated": null },
+      "Map(": { "introduced": "11.0", "deprecated": null },
+      "@FocusState": { "introduced": "12.0", "deprecated": null },
+      "@FocusedValue": { "introduced": "12.0", "deprecated": null },
+      "@FocusedBinding": { "introduced": "12.0", "deprecated": null },
+      "AsyncImage": { "introduced": "12.0", "deprecated": null },
+      ".task {": { "introduced": "12.0", "deprecated": null },
+      ".task(id:": { "introduced": "12.0", "deprecated": null },
+      ".refreshable": { "introduced": "12.0", "deprecated": null },
+      ".searchable": { "introduced": "12.0", "deprecated": null },
+      ".swipeActions": { "introduced": "12.0", "deprecated": null },
+      "Canvas {": { "introduced": "12.0", "deprecated": null },
+      "TimelineView": { "introduced": "12.0", "deprecated": null },
+      ".confirmationDialog": { "introduced": "12.0", "deprecated": null },
+      ".interactiveDismissDisabled": { "introduced": "12.0", "deprecated": null },
+      "ControlGroup": { "introduced": "12.0", "deprecated": null },
+      ".tint(": { "introduced": "12.0", "deprecated": null },
+      ".symbolRenderingMode": { "introduced": "12.0", "deprecated": null },
+      ".safeAreaInset": { "introduced": "12.0", "deprecated": null },
+      "NavigationStack": { "introduced": "13.0", "deprecated": null, "fallback": "NavigationView" },
+      "NavigationSplitView": { "introduced": "13.0", "deprecated": null },
+      ".navigationDestination": { "introduced": "13.0", "deprecated": null },
+      ".navigationTitle": { "introduced": "11.0", "deprecated": null },
+      "Grid {": { "introduced": "13.0", "deprecated": null },
+      "GridRow": { "introduced": "13.0", "deprecated": null },
+      "Layout": { "introduced": "13.0", "deprecated": null },
+      "AnyLayout": { "introduced": "13.0", "deprecated": null },
+      "ViewThatFits": { "introduced": "13.0", "deprecated": null },
+      "ShareLink": { "introduced": "13.0", "deprecated": null },
+      "PhotosPicker": { "introduced": "13.0", "deprecated": null },
+      ".contentTransition": { "introduced": "13.0", "deprecated": null },
+      ".scrollContentBackground": { "introduced": "13.0", "deprecated": null },
+      ".scrollIndicators": { "introduced": "13.0", "deprecated": null },
+      ".scrollDismissesKeyboard": { "introduced": "13.0", "deprecated": null },
+      "Table(": { "introduced": "12.0", "deprecated": null, "macos_only": true },
+      "@Observable": { "introduced": "14.0", "deprecated": null },
+      "@Bindable": { "introduced": "14.0", "deprecated": null },
+      ".inspector": { "introduced": "14.0", "deprecated": null },
+      ".containerRelativeFrame": { "introduced": "14.0", "deprecated": null },
+      ".scrollPosition": { "introduced": "14.0", "deprecated": null },
+      ".scrollTargetBehavior": { "introduced": "14.0", "deprecated": null },
+      ".scrollTargetLayout": { "introduced": "14.0", "deprecated": null },
+      "ContentUnavailableView": { "introduced": "14.0", "deprecated": null },
+      ".sensoryFeedback": { "introduced": "14.0", "deprecated": null },
+      ".symbolEffect": { "introduced": "14.0", "deprecated": null },
+      "#Preview": { "introduced": "14.0", "deprecated": null },
+      "@Entry": { "introduced": "14.0", "deprecated": null },
+      ".onChange(of:initial:": { "introduced": "14.0", "deprecated": null }
+    },
+
+    "Combine": {
+      "PassthroughSubject": { "introduced": "10.15", "deprecated": null },
+      "CurrentValueSubject": { "introduced": "10.15", "deprecated": null },
+      "@Published": { "introduced": "10.15", "deprecated": null },
+      "ObservableObject": { "introduced": "10.15", "deprecated": null },
+      "Cancellable": { "introduced": "10.15", "deprecated": null },
+      "AnyCancellable": { "introduced": "10.15", "deprecated": null },
+      "AnyPublisher": { "introduced": "10.15", "deprecated": null },
+      "Just(": { "introduced": "10.15", "deprecated": null },
+      "Future(": { "introduced": "10.15", "deprecated": null },
+      "Deferred(": { "introduced": "10.15", "deprecated": null },
+      ".sink(": { "introduced": "10.15", "deprecated": null },
+      ".assign(": { "introduced": "10.15", "deprecated": null },
+      ".store(in:": { "introduced": "10.15", "deprecated": null },
+      ".receive(on:": { "introduced": "10.15", "deprecated": null },
+      ".debounce(": { "introduced": "10.15", "deprecated": null },
+      ".throttle(": { "introduced": "10.15", "deprecated": null },
+      ".flatMap(": { "introduced": "10.15", "deprecated": null },
+      ".combineLatest(": { "introduced": "10.15", "deprecated": null },
+      ".merge(": { "introduced": "10.15", "deprecated": null },
+      ".zip(": { "introduced": "10.15", "deprecated": null }
+    },
+
+    "Observation": {
+      "@Observable": { "introduced": "14.0", "deprecated": null },
+      "@Bindable": { "introduced": "14.0", "deprecated": null },
+      "@ObservationTracked": { "introduced": "14.0", "deprecated": null },
+      "@ObservationIgnored": { "introduced": "14.0", "deprecated": null },
+      "withObservationTracking": { "introduced": "14.0", "deprecated": null }
+    },
+
+    "AppKit": {
+      "NSWorkspace": { "introduced": "10.0", "macos_only": true },
+      "NSWorkspace.shared": { "introduced": "10.0", "macos_only": true },
+      "NSApplication": { "introduced": "10.0", "macos_only": true },
+      "NSWindow": { "introduced": "10.0", "macos_only": true },
+      "NSView": { "introduced": "10.0", "macos_only": true },
+      "NSViewController": { "introduced": "10.0", "macos_only": true },
+      "NSMenu": { "introduced": "10.0", "macos_only": true },
+      "NSMenuItem": { "introduced": "10.0", "macos_only": true },
+      "NSToolbar": { "introduced": "10.0", "macos_only": true },
+      "NSSplitView": { "introduced": "10.0", "macos_only": true },
+      "NSTableView": { "introduced": "10.0", "macos_only": true },
+      "NSOutlineView": { "introduced": "10.0", "macos_only": true },
+      "NSOpenPanel": { "introduced": "10.0", "macos_only": true },
+      "NSSavePanel": { "introduced": "10.0", "macos_only": true },
+      "NSPasteboard": { "introduced": "10.0", "macos_only": true },
+      "NSEvent": { "introduced": "10.0", "macos_only": true },
+      "NSScreen": { "introduced": "10.0", "macos_only": true },
+      "NSCursor": { "introduced": "10.0", "macos_only": true },
+      "NSSound": { "introduced": "10.0", "macos_only": true },
+      "NSDockTile": { "introduced": "10.0", "macos_only": true },
+      "NSStatusBar": { "introduced": "10.0", "macos_only": true },
+      "NSStatusItem": { "introduced": "10.0", "macos_only": true },
+      "NSPopover": { "introduced": "10.7", "macos_only": true },
+      "NSStackView": { "introduced": "10.9", "macos_only": true },
+      "NSTouchBar": { "introduced": "10.12.2", "macos_only": true },
+      "NSVisualEffectView": { "introduced": "10.10", "macos_only": true },
+      "NSGridView": { "introduced": "10.12", "macos_only": true },
+      "NSSwitch": { "introduced": "10.15", "macos_only": true },
+      "NSCollectionViewCompositionalLayout": { "introduced": "10.15", "macos_only": true },
+      "NSCollectionViewDiffableDataSource": { "introduced": "10.15", "macos_only": true },
+      "NSColorWell.Style": { "introduced": "13.0", "macos_only": true },
+      "NSSharingServicePicker.standardShareMenuItem": { "introduced": "13.0", "macos_only": true }
+    },
+
+    "SystemConfiguration": {
+      "SCDynamicStoreCreate": { "introduced": "10.0", "macos_only": true },
+      "SCDynamicStoreCopyConsoleUser": { "introduced": "10.0", "macos_only": true },
+      "SCNetworkReachability": { "introduced": "10.0", "macos_only": true },
+      "SCNetworkReachabilityCreateWithAddress": { "introduced": "10.0", "macos_only": true },
+      "SCPreferencesCreate": { "introduced": "10.0", "macos_only": true }
+    },
+
+    "Network": {
+      "NWConnection": { "introduced": "10.14", "deprecated": null },
+      "NWListener": { "introduced": "10.14", "deprecated": null },
+      "NWEndpoint": { "introduced": "10.14", "deprecated": null },
+      "NWParameters": { "introduced": "10.14", "deprecated": null },
+      "NWPath": { "introduced": "10.14", "deprecated": null },
+      "NWPathMonitor": { "introduced": "10.14", "deprecated": null },
+      "NWBrowser": { "introduced": "10.15", "deprecated": null },
+      "NWConnectionGroup": { "introduced": "11.0", "deprecated": null },
+      "NWProtocolWebSocket": { "introduced": "10.15", "deprecated": null }
+    },
+
+    "CryptoKit": {
+      "SHA256": { "introduced": "10.15", "deprecated": null },
+      "SHA384": { "introduced": "10.15", "deprecated": null },
+      "SHA512": { "introduced": "10.15", "deprecated": null },
+      "AES.GCM": { "introduced": "10.15", "deprecated": null },
+      "ChaChaPoly": { "introduced": "10.15", "deprecated": null },
+      "P256": { "introduced": "10.15", "deprecated": null },
+      "P384": { "introduced": "10.15", "deprecated": null },
+      "P521": { "introduced": "10.15", "deprecated": null },
+      "Curve25519": { "introduced": "10.15", "deprecated": null },
+      "SymmetricKey": { "introduced": "10.15", "deprecated": null },
+      "HKDF": { "introduced": "10.15", "deprecated": null },
+      "HMAC": { "introduced": "10.15", "deprecated": null }
+    },
+
+    "Security": {
+      "SecKeyCreateRandomKey": { "introduced": "10.12", "deprecated": null },
+      "SecKeyCreateEncryptedData": { "introduced": "10.12", "deprecated": null },
+      "SecKeyCreateDecryptedData": { "introduced": "10.12", "deprecated": null },
+      "SecAccessControlCreateWithFlags": { "introduced": "10.10", "deprecated": null },
+      "kSecAttrAccessibleWhenUnlocked": { "introduced": "10.9", "deprecated": null },
+      "SecKeyCreateSignature": { "introduced": "10.12", "deprecated": null },
+      "SecKeyVerifySignature": { "introduced": "10.12", "deprecated": null },
+      "SecCertificateCopyKey": { "introduced": "10.14", "deprecated": null }
+    },
+
+    "AVFoundation": {
+      "AVCaptureSession": { "introduced": "10.7", "deprecated": null },
+      "AVPlayer": { "introduced": "10.7", "deprecated": null },
+      "AVPlayerViewController": { "introduced": "10.15", "deprecated": null },
+      "AVAssetWriter": { "introduced": "10.7", "deprecated": null },
+      "AVAudioEngine": { "introduced": "10.10", "deprecated": null },
+      "AVAudioSession": { "introduced": "10.15", "deprecated": null },
+      "AVSpeechSynthesizer": { "introduced": "10.14", "deprecated": null },
+      "AVCaptureDevice.requestAccess": { "introduced": "10.14", "deprecated": null },
+      "AVCaptureMultiCamSession": { "introduced": "10.15", "deprecated": null },
+      "AVAssetDownloadURLSession": { "introduced": "10.15", "deprecated": null },
+      "AVAudioRecorder": { "introduced": "10.7", "deprecated": null }
+    },
+
+    "CoreML": {
+      "MLModel": { "introduced": "10.13", "deprecated": null },
+      "MLModelConfiguration": { "introduced": "10.14", "deprecated": null },
+      "MLMultiArray": { "introduced": "10.13", "deprecated": null },
+      "MLFeatureValue": { "introduced": "10.13", "deprecated": null },
+      "MLModelDescription": { "introduced": "10.13", "deprecated": null },
+      "MLModelAsset": { "introduced": "14.0", "deprecated": null },
+      "MLComputeUnits": { "introduced": "10.15", "deprecated": null }
+    },
+
+    "Vision": {
+      "VNRecognizeTextRequest": { "introduced": "10.15", "deprecated": null },
+      "VNDetectFaceRectanglesRequest": { "introduced": "10.13", "deprecated": null },
+      "VNImageRequestHandler": { "introduced": "10.13", "deprecated": null },
+      "VNSequenceRequestHandler": { "introduced": "10.13", "deprecated": null },
+      "VNCoreMLRequest": { "introduced": "10.13", "deprecated": null },
+      "VNDocumentCameraViewController": { "introduced": "10.15", "macos_only": false },
+      "VNTrackObjectRequest": { "introduced": "10.13", "deprecated": null },
+      "VNRecognizeAnimalsRequest": { "introduced": "10.15", "deprecated": null }
+    },
+
+    "Metal": {
+      "MTLDevice": { "introduced": "10.11", "deprecated": null },
+      "MTLCommandQueue": { "introduced": "10.11", "deprecated": null },
+      "MTLCommandBuffer": { "introduced": "10.11", "deprecated": null },
+      "MTLRenderPipelineState": { "introduced": "10.11", "deprecated": null },
+      "MTLComputePipelineState": { "introduced": "10.11", "deprecated": null },
+      "MTLBuffer": { "introduced": "10.11", "deprecated": null },
+      "MTLTexture": { "introduced": "10.11", "deprecated": null },
+      "MTLHeap": { "introduced": "10.13", "deprecated": null },
+      "MTLFunctionConstantValues": { "introduced": "10.12", "deprecated": null },
+      "MTLRenderPassDescriptor": { "introduced": "10.11", "deprecated": null },
+      "MTLAccelerationStructure": { "introduced": "11.0", "deprecated": null },
+      "MTLIntersectionFunctionTable": { "introduced": "11.0", "deprecated": null }
+    },
+
+    "CoreData": {
+      "NSPersistentContainer": { "introduced": "10.12", "deprecated": null },
+      "NSPersistentCloudKitContainer": { "introduced": "10.15", "deprecated": null },
+      "NSBatchInsertRequest": { "introduced": "10.15", "deprecated": null },
+      "NSBatchDeleteRequest": { "introduced": "10.11", "deprecated": null },
+      "NSFetchedResultsController": { "introduced": "10.12", "deprecated": null },
+      "NSPersistentHistoryChangeRequest": { "introduced": "10.13", "deprecated": null },
+      "NSPersistentStoreDescription": { "introduced": "10.12", "deprecated": null },
+      "NSDerivedAttributeDescription": { "introduced": "10.15", "deprecated": null }
+    },
+
+    "CloudKit": {
+      "CKContainer": { "introduced": "10.10", "deprecated": null },
+      "CKDatabase": { "introduced": "10.10", "deprecated": null },
+      "CKRecord": { "introduced": "10.10", "deprecated": null },
+      "CKRecordZone": { "introduced": "10.10", "deprecated": null },
+      "CKQuery": { "introduced": "10.10", "deprecated": null },
+      "CKSubscription": { "introduced": "10.10", "deprecated": null },
+      "CKShare": { "introduced": "10.12", "deprecated": null },
+      "CKSyncEngine": { "introduced": "14.0", "deprecated": null },
+      "CKFetchRecordZoneChangesOperation": { "introduced": "10.12", "deprecated": null },
+      "CKDatabaseSubscription": { "introduced": "10.12", "deprecated": null }
+    },
+
+    "StoreKit": {
+      "SKProduct": { "introduced": "10.7", "deprecated": "15.0" },
+      "SKPayment": { "introduced": "10.7", "deprecated": "15.0" },
+      "SKPaymentQueue": { "introduced": "10.7", "deprecated": "15.0" },
+      "Product": { "introduced": "12.0", "deprecated": null },
+      "Transaction": { "introduced": "12.0", "deprecated": null },
+      "AppStore.sync()": { "introduced": "12.0", "deprecated": null },
+      "StoreKit.Message": { "introduced": "12.0", "deprecated": null },
+      "SubscriptionStoreView": { "introduced": "14.0", "deprecated": null }
+    },
+
+    "UserNotifications": {
+      "UNUserNotificationCenter": { "introduced": "10.14", "deprecated": null },
+      "UNMutableNotificationContent": { "introduced": "10.14", "deprecated": null },
+      "UNNotificationRequest": { "introduced": "10.14", "deprecated": null },
+      "UNNotificationTrigger": { "introduced": "10.14", "deprecated": null },
+      "UNCalendarNotificationTrigger": { "introduced": "10.14", "deprecated": null },
+      "UNTimeIntervalNotificationTrigger": { "introduced": "10.14", "deprecated": null },
+      "UNNotificationCategory": { "introduced": "10.14", "deprecated": null },
+      "UNNotificationAction": { "introduced": "10.14", "deprecated": null }
+    },
+
+    "LocalAuthentication": {
+      "LAContext": { "introduced": "10.10", "deprecated": null },
+      "LAPolicy": { "introduced": "10.10", "deprecated": null },
+      "LABiometryType": { "introduced": "10.13.2", "deprecated": null },
+      "LARight": { "introduced": "13.0", "deprecated": null }
+    },
+
+    "CoreLocation": {
+      "CLLocationManager": { "introduced": "10.6", "deprecated": null },
+      "CLGeocoder": { "introduced": "10.8", "deprecated": null },
+      "CLLocation": { "introduced": "10.6", "deprecated": null },
+      "CLBeaconRegion": { "introduced": "10.15", "deprecated": null },
+      "CLMonitor": { "introduced": "14.0", "deprecated": null },
+      "CLBackgroundActivitySession": { "introduced": "14.0", "deprecated": null }
+    },
+
+    "ScreenCaptureKit": {
+      "SCShareableContent": { "introduced": "12.3", "macos_only": true },
+      "SCContentFilter": { "introduced": "12.3", "macos_only": true },
+      "SCStream": { "introduced": "12.3", "macos_only": true },
+      "SCStreamConfiguration": { "introduced": "12.3", "macos_only": true },
+      "SCScreenshotManager": { "introduced": "13.0", "macos_only": true },
+      "SCContentSharingPicker": { "introduced": "14.0", "macos_only": true }
+    },
+
+    "Virtualization": {
+      "VZVirtualMachine": { "introduced": "11.0", "macos_only": true },
+      "VZVirtualMachineConfiguration": { "introduced": "11.0", "macos_only": true },
+      "VZMacOSBootLoader": { "introduced": "12.0", "macos_only": true },
+      "VZMacGraphicsDeviceConfiguration": { "introduced": "12.0", "macos_only": true },
+      "VZLinuxBootLoader": { "introduced": "11.0", "macos_only": true },
+      "VZGenericPlatformConfiguration": { "introduced": "13.0", "macos_only": true }
+    },
+
+    "Darwin": {
+      "getpwuid": { "introduced": "10.0", "deprecated": null },
+      "uid_t": { "introduced": "10.0", "deprecated": null },
+      "getuid": { "introduced": "10.0", "deprecated": null },
+      "geteuid": { "introduced": "10.0", "deprecated": null },
+      "setuid": { "introduced": "10.0", "deprecated": null },
+      "fork": { "introduced": "10.0", "deprecated": null },
+      "execve": { "introduced": "10.0", "deprecated": null },
+      "posix_spawn": { "introduced": "10.0", "deprecated": null },
+      "mach_absolute_time": { "introduced": "10.0", "deprecated": null },
+      "dispatch_async": { "introduced": "10.6", "deprecated": null },
+      "dispatch_queue_create": { "introduced": "10.6", "deprecated": null }
+    },
+
+    "System": {
+      "FilePath": { "introduced": "12.0", "deprecated": null },
+      "FileDescriptor": { "introduced": "12.0", "deprecated": null },
+      "FilePath.Component": { "introduced": "12.0", "deprecated": null }
+    }
+  }
+}

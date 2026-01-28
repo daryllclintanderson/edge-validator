@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <AssemblyName>EdgeValidator</AssemblyName>
+    <RootNamespace>EdgeValidator</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Clint Anderson</Authors>
+    <Company>Edge Software</Company>
+    <Product>EdgeValidator</Product>
+    <Description>macOS Contract Validator - No Mac Required</Description>
+  </PropertyGroup>
+</Project>

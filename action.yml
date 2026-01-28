@@ -1,0 +1,95 @@
+name: 'EdgeValidator'
+description: 'Validate macOS/iOS compatibility on Windows/Linux CI'
+author: 'Clint Anderson'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Path to Swift project'
+    required: false
+    default: '.'
+  min-macos:
+    description: 'Override minimum macOS version'
+    required: false
+  strict:
+    description: 'Treat warnings as errors'
+    required: false
+    default: 'false'
+  fail-on-warnings:
+    description: 'Fail the action if warnings are found'
+    required: false
+    default: 'false'
+
+outputs:
+  status:
+    description: 'Validation status (passed, warnings, failed)'
+  errors:
+    description: 'Number of errors found'
+  warnings:
+    description: 'Number of warnings found'
+  declared-version:
+    description: 'Declared minimum macOS version'
+  required-version:
+    description: 'Inferred minimum macOS version'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Run EdgeValidator
+      id: validate
+      shell: bash
+      run: |
+        # Run EdgeValidator and capture output
+        RESULT=$(node ${{ github.action_path }}/src/cli.js "${{ inputs.path }}" --json)
+        
+        # Parse results
+        ERRORS=$(echo "$RESULT" | jq '.findings.errors | length')
+        WARNINGS=$(echo "$RESULT" | jq '.findings.warnings | length')
+        DECLARED=$(echo "$RESULT" | jq -r '.constraints.declared_min_macos // "N/A"')
+        REQUIRED=$(echo "$RESULT" | jq -r '.constraints.inferred_min_macos // "N/A"')
+        
+        # Determine status
+        if [ "$ERRORS" -gt 0 ]; then
+          STATUS="failed"
+        elif [ "$WARNINGS" -gt 0 ]; then
+          STATUS="warnings"
+        else
+          STATUS="passed"
+        fi
+        
+        # Set outputs
+        echo "status=$STATUS" >> $GITHUB_OUTPUT
+        echo "errors=$ERRORS" >> $GITHUB_OUTPUT
+        echo "warnings=$WARNINGS" >> $GITHUB_OUTPUT
+        echo "declared-version=$DECLARED" >> $GITHUB_OUTPUT
+        echo "required-version=$REQUIRED" >> $GITHUB_OUTPUT
+        
+        # Print summary
+        echo "## EdgeValidator Results" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
+        echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
+        echo "| Status | $STATUS |" >> $GITHUB_STEP_SUMMARY
+        echo "| Declared macOS | $DECLARED |" >> $GITHUB_STEP_SUMMARY
+        echo "| Required macOS | $REQUIRED |" >> $GITHUB_STEP_SUMMARY
+        echo "| Errors | $ERRORS |" >> $GITHUB_STEP_SUMMARY
+        echo "| Warnings | $WARNINGS |" >> $GITHUB_STEP_SUMMARY
+        
+        # Print pretty output
+        node ${{ github.action_path }}/src/cli.js "${{ inputs.path }}"
+        
+        # Determine exit code
+        if [ "${{ inputs.strict }}" = "true" ] && [ "$WARNINGS" -gt 0 ]; then
+          exit 1
+        elif [ "${{ inputs.fail-on-warnings }}" = "true" ] && [ "$WARNINGS" -gt 0 ]; then
+          exit 1
+        elif [ "$ERRORS" -gt 0 ]; then
+          exit 1
+        fi
